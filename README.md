@@ -10,6 +10,8 @@ Claude 请求权限（被卡住等待批准）或向你提问（`AskUserQuestion
 - 异步非阻塞：音效在后台播放，绝不影响 Claude 主进程响应
 - 任何损坏 / 缺失 / 播放器不可用都**静默降级**，绝不报错阻塞主任务
 - TypeScript 编写，严格遵循 Claude Code 官方插件规范（已通过 `claude plugin validate`）
+- 同时提供**插件版**与 **Skill 版**（`skill/SKILL.md`，装到 `~/.claude/skills/Claude-Code-Toaster`），
+  两者共用同一份源码、`dist/` 与配置；区别见「三之补：Skill 版安装」
 
 ---
 
@@ -66,6 +68,10 @@ Claude Code 官方**没有** `task:complete` / `task:error` / `task:abort` 这�
 > 读取两级配置（user > project）并解析内置音效（3 预设 × 4 状态）→ 平台原生播放器发声，
 > 失败降级终端蜂鸣；`/sound` 命令共享同一核心，合成脚本在构建期生成音效。
 > 完整目录树见仓库实际文件；`dist/` 随仓库提交，安装即可用。
+
+仓库里同时还带有 **Skill 版**（`skill/SKILL.md`）：同一套 `dist/` 与配置，钩子写在
+Skill 的 frontmatter 里，装到 `~/.claude/skills/Claude-Code-Toaster/` 后用
+`/Claude-Code-Toaster` 激活。详见「三之补：Skill 版安装」。
 
 ---
 
@@ -156,6 +162,48 @@ claude --dangerously-skip-permissions --plugin-dir /path/to/ClaudeCodeToaster
 
 ---
 
+## 三之补：Skill 版安装（可选）
+
+同仓库还提供 **Skill 版**：不含插件清单，只有一个 `SKILL.md` + `dist/`，
+装成个人 Skill 后用 `/Claude-Code-Toaster` 调用。两种形态的区别：
+
+| | 插件版 | Skill 版 |
+|---|---|---|
+| 安装方式 | `claude plugin install` | 把 Skill 目录复制到 `~/.claude/skills/` |
+| 生效范围 | 所有会话自动生效 | **调用过本 Skill 的会话内**才生效 |
+| 钩子定义 | `hooks/hooks.json` | `SKILL.md` frontmatter 的 `hooks:` |
+| 配置存储 | `~/.claude/claudecode-toaster/config.json` | **与插件版同一份** |
+
+构建与安装（仓库内三步，产物都在 `release/`，已 gitignore）：
+
+```bash
+npm run build          # 编译 dist/
+npm run skill:package  # 生成 release/claudecode-toaster-skill/
+npm run skill:install  # 复制到 ~/.claude/skills/Claude-Code-Toaster/
+```
+
+也可以直接使用 `release/Claude-Code-Toaster-skill-v<版本>.zip`：解压后把整个
+`claudecode-toaster-skill/` 目录放到 `~/.claude/skills/Claude-Code-Toaster/`，
+保证 `SKILL.md` 位于该目录第一层。**Skill 目录名即调用名**，因此务必保持
+`Claude-Code-Toaster` 这个名字。
+
+用法：新会话里执行 `/Claude-Code-Toaster`（或让模型调用该 Skill）→ 钩子登记完成 →
+之后的任务提醒音与 `/Claude-Code-Toaster test` 等控制命令都可用。
+
+注意事项：
+
+- Skill 钩子**不跨会话**，每个新会话都要再激活一次；插件版没有这个限制。
+- 两者同时安装时同一事件会被触发两次，3 秒防抖通常能吸收成一声，
+  但配置不同（预设 / 音量 / 自定义音效）时可能听到两声——只保留其中一个即可。
+- Skill 版路径占位符用 `${CLAUDE_PLUGIN_ROOT}`（对个人 Skill，它解析为该 Skill 目录本身）。
+  两类位置各自只认一种占位符：
+  frontmatter 的 `hooks.command` 里**只有** `${CLAUDE_PLUGIN_ROOT}` 会被替换，
+  正文里**只有** `${CLAUDE_SKILL_DIR}` 会被替换（正文中的 `${CLAUDE_PLUGIN_ROOT}` 保持原样）。
+- 参数注入正常：`/Claude-Code-Toaster status` 时正文的 `$ARGUMENTS` 变为 `status`，
+  不带参数则为空串——所以正文里那行命令可以原样执行。
+
+---
+
 ## 四、斜杠命令大全
 
 > 以下写作 `/sound ...`；未安装短命令前请替换为 `/claudecode-toaster:sound ...`。
@@ -222,7 +270,6 @@ node dist/index.js sound status
 ---
 
 ## 六、自定义音效
-
 - 支持格式：**WAV / MP3 / M4A**，单个文件不超过 50MB
 - 设置时会校验文件存在、非空、容器魔数合法（防止填错路径）；校验不通过会拒绝写入
 - 支持 `~` 路径与相对路径（相对当前项目目录解析，最终存为绝对路径）
@@ -391,8 +438,9 @@ echo '{"hook_event_name":"Stop","permission_mode":"bypassPermissions","session_i
 
 1. 会话内短命令移除：`/sound uninstall-shortcut`（若安装过）
 2. 移除加载参数：下次启动不再带 `--plugin-dir`（marketplace 安装则 `claude plugin uninstall claudecode-toaster`）
-3. 可选删除配置：`~/.claude/claudecode-toaster/`（用户级）与项目内 `.claude/claudecode-toaster.json`
-4. 删除插件目录即可，插件不写注册表、不装系统服务
+3. Skill 版：删除 `~/.claude/skills/Claude-Code-Toaster/` 目录即可
+4. 可选删除配置：`~/.claude/claudecode-toaster/`（用户级，插件版与 Skill 版共用）与项目内 `.claude/claudecode-toaster.json`
+5. 删除插件目录即可，插件不写注册表、不装系统服务
 
 ---
 

@@ -10,6 +10,10 @@ CHANGELOG.md
 # 发布压缩包：本地打包产物统一放 release/，不随仓库提交
 release/
 
+# Skill 版打包 / 安装产物：skill/ 是源，产物在 release/ 与 ~/.claude/skills/ 下
+*.bak-*
+.claude/skills/
+
 # 铃声母带：simple/success 真实录音的原始 mp3（裁切产物已提交在 assets/），母带本地保留
 toaster_sound/
 

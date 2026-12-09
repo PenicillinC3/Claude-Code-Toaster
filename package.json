@@ -1,12 +1,14 @@
 {
   "name": "claudecode-toaster",
-  "version": "1.1.7",
-  "description": "Claude Code plugin: customizable sound alerts for task success / failure / abort, plus permission prompts and user questions. Works in all permission modes. Zero runtime dependencies.",
+  "version": "1.2.0",
+  "description": "Claude Code plugin: customizable sound alerts for task success / failure / abort, plus permission prompts and user questions. Works in all permission modes. Zero runtime dependencies. Ships a Skill edition (skill/SKILL.md) for ~/.claude/skills.",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc && node scripts/generate-sounds.mjs",
     "build:js": "tsc",
     "sounds": "node scripts/generate-sounds.mjs",
+    "skill:package": "node scripts/package-skill.mjs",
+    "skill:install": "node scripts/package-skill.mjs && node scripts/install-skill.mjs",
     "typecheck": "tsc --noEmit",
     "validate": "claude plugin validate ."
   },
