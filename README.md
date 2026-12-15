@@ -1,9 +1,21 @@
-# ClaudeCodeToaster 🍞🔔
+<p align="center">
+  <img src="./assets/icon.png" width="144" height="144" alt="ClaudeCodeToaster 图标，一片吐司从带有终端符号的吐司机里弹出">
+</p>
 
-Claude Code 插件：**任务完成 / 权限请求 / 提问音效提醒**。
-任务结束（成功 / 失败 / 中断）时自动播放对应提示音；
-Claude 请求权限（被卡住等待批准）或向你提问（`AskUserQuestion` 等待选择）时会响一声——挂机也不怕错过。
-四类音效、音量、预设包全部可自定义，默认所有权限模式生效。
+<h1 align="center">ClaudeCodeToaster</h1>
+
+<p align="center">
+  Claude Code 跑完任务、请求权限或向你提问时，叮一声提醒你。
+</p>
+
+<p align="center">
+  <a href="./.claude-plugin/plugin.json"><img src="./assets/badges/plugin.svg" alt="Claude Code 插件"></a>
+  <a href="./package.json"><img src="./assets/badges/node.svg" alt="Node.js 18 及以上"></a>
+  <img src="./assets/badges/platform.svg" alt="支持 macOS、Windows 和 Linux">
+  <a href="./LICENSE"><img src="./assets/badges/license.svg" alt="MIT 许可证"></a>
+</p>
+
+用四种提示音区分**任务成功、失败、中断**和**需要你回应**。你可以选用预设音效包，也可以单独设置每种提示音和音量。默认在所有权限模式下生效。
 
 - 零运行时依赖：只用 Node.js 原生模块 + 系统自带播放器，**不安装任何第三方音频库**
 - 跨平台：macOS / Windows / Linux，全部调用系统原生能力

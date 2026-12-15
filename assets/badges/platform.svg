@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="253" height="24" role="img" aria-label="Platform macOS · Windows · Linux">
+  <title>Platform macOS · Windows · Linux</title>
+  <rect width="253" height="24" rx="6" fill="#141413"/>
+  <path d="M76 0h171q6 0 6 6v12q0 6-6 6H76Z" fill="#CBCADB"/>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="38" y="16" fill="#FAF9F5">Platform</text>
+    <text x="164.5" y="16" fill="#141413">macOS · Windows · Linux</text>
+  </g>
+</svg>

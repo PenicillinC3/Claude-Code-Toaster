@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="159" height="24" role="img" aria-label="Claude Code Plugin">
+  <title>Claude Code Plugin</title>
+  <rect width="159" height="24" rx="6" fill="#141413"/>
+  <path d="M99 0h54q6 0 6 6v12q0 6-6 6H99Z" fill="#D97757"/>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="49.5" y="16" fill="#FAF9F5">Claude Code</text>
+    <text x="129" y="16" fill="#141413">Plugin</text>
+  </g>
+</svg>
